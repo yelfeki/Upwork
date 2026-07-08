@@ -198,7 +198,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
     <button data-tab="Structure">Structure</button>
     <button data-tab="Items">Item Analysis</button>
     <button data-tab="FactorFix">Factor Improvement</button>
-    <button data-tab="Discriminant">Discriminant</button>
+    <button data-tab="Discriminant">Validity</button>
     <button data-tab="Fairness">Fairness</button>
     <button data-tab="Norms">Norms</button>
   </div>
@@ -418,25 +418,25 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
       <div class="tbl-scroll" style="max-height:620px"><table id="fixTable"></table></div></div>
   </div>
   <div id="tabDiscriminant" class="tabpane" hidden>
-    <div style="margin-top:26px"><span class="redbox">Construct validity &#183; discriminant</span>
-      <h2 class="bigtitle">Are the attributes distinct?</h2>
-      <p class="lead">How well the 36 attributes separate from one another &#8212; HTMT ratios, the Fornell&#8211;Larcker check, and the six&#8209;category correlations. A value approaching 1.0 means two attributes are measuring nearly the same thing.</p></div>
+    <div style="margin-top:26px"><span class="redbox">Construct validity</span>
+      <h2 class="bigtitle">Are the attributes distinct &#8212; and do scores behave as expected?</h2>
+      <p class="lead">Two validity questions. First, discriminant validity: how well the 36 attributes separate from one another (HTMT, Fornell&#8211;Larcker, and the six&#8209;category correlations) &#8212; a value near 1.0 means two attributes measure nearly the same thing. Second, known&#8209;groups validity: whether scores differ across groups the way established theory predicts.</p></div>
     <div class="sec-h"><span class="num">01</span><h2>Most&#8209;overlapping attribute pairs</h2><p>HTMT &#8805; .85 &#183; search &amp; sort</p></div>
     <div class="tablecard"><div id="discPairs"></div></div>
     <div class="sec-h"><span class="num">02</span><h2>Each attribute&#8217;s closest neighbour</h2><p>with the Fornell&#8211;Larcker verdict &#183; search &amp; sort</p></div>
     <div class="tablecard"><div id="discAttr"></div></div>
     <div class="sec-h"><span class="num">03</span><h2>How related are the six categories?</h2><p>latent correlations (&#8805; .85 red, .75&#8211;.85 amber)</p></div>
     <div class="tablecard"><div id="catCorr"></div></div>
+    <div class="sec-h"><span class="num">04</span><h2>Known&#8209;groups: gender differences</h2><p>Cohen&#8217;s d with 95% CI &#183; positive d = women higher &#183; descriptive validity evidence &#183; search &amp; sort</p></div>
+    <div class="tablecard"><div id="kgTable"></div></div>
   </div>
   <div id="tabFairness" class="tabpane" hidden>
-    <div style="margin-top:26px"><span class="redbox">Group differences &amp; fairness</span>
-      <h2 class="bigtitle">Fair across groups?</h2>
-      <p class="lead">Known&#8209;groups validity (do scores differ as theory predicts?), plus measurement equivalence and item&#8209;level DIF across gender, age, and education. Positive but bounded: the items work the same way across these groups.</p></div>
-    <div class="sec-h"><span class="num">01</span><h2>Gender differences (known&#8209;groups)</h2><p>Cohen&#8217;s d with 95% CI &#183; positive d = women higher &#183; search &amp; sort</p></div>
-    <div class="tablecard"><div id="kgTable"></div></div>
-    <div class="sec-h"><span class="num">02</span><h2>Measurement equivalence across gender</h2><p>within&#8209;group fit + loading congruence (Tucker&#8217;s &#966; &#8805; .95) &#183; search &amp; sort</p></div>
+    <div style="margin-top:26px"><span class="redbox">Fairness</span>
+      <h2 class="bigtitle">Does the test measure the same way across groups?</h2>
+      <p class="lead">Fairness concerns whether observed score differences reflect genuine differences in the construct rather than artefacts of measurement &#8212; that is, whether the instrument measures comparably across groups, not whether groups score the same on average (AERA, APA &amp; NCME, 2014). Two analyses speak to this: measurement equivalence and item&#8209;level DIF.</p></div>
+    <div class="sec-h"><span class="num">01</span><h2>Measurement equivalence across gender</h2><p>within&#8209;group fit + loading congruence (Tucker&#8217;s &#966; &#8805; .95) &#183; search &amp; sort</p></div>
     <div class="tablecard"><div id="invTable"></div></div>
-    <div class="sec-h"><span class="num">03</span><h2>Item&#8209;level DIF</h2><p>every item negligible (Class A) on every comparison</p></div>
+    <div class="sec-h"><span class="num">02</span><h2>Item&#8209;level DIF</h2><p>gender, age &amp; education &#183; every item negligible (Class A) on every comparison</p></div>
     <div class="tablecard"><div id="difSummary"></div></div>
   </div>
   <div id="tabNorms" class="tabpane" hidden>
@@ -1053,10 +1053,10 @@ window.renderDiscriminant=function(){ if(_dB)return; _dB=true;
     for(let j=0;j<O.length;j++){const v=M[i][j]; let s=i===j?'background:#1A1A1A;color:#fff':(v>=0.85?CRIT:(v>=0.75?WARN:(v>=0.6?MED:''))); h+=`<td class="num" style="${s}">${v.toFixed(2)}</td>`;}
     h+='</tr>';}
   h+='</tbody></table></div>'; document.getElementById('catCorr').innerHTML=h;
+  iTable('kgTable',[{k:'a',label:'Attribute',i:0,type:'t'},{k:'c',label:'Category',i:1,type:'t',fmt:catCell},{k:'mf',label:'Mean F',i:2,type:'n'},{k:'mm',label:'Mean M',i:3,type:'n'},{k:'df',label:'Diff (F−M)',i:4,type:'n'},{k:'d',label:"Cohen's d",i:5,type:'n',color:v=>Math.abs(v)>=0.2?'font-weight:700':''},{k:'ci',label:'95% CI',i:6,type:'t',fmt:(v,r)=>`[${r[6].toFixed(2)}, ${r[7].toFixed(2)}]`},{k:'p',label:'Predicted',i:9,type:'t'},{k:'cf',label:'Confirms',i:10,type:'t',color:v=>v==='Yes'?OKC:(v==='No'?CRIT:'')}],REPORT.kg,{catKey:1,sort:'d',dir:-1});
 };
 let _fB=false;
 window.renderFairness=function(){ if(_fB)return; _fB=true;
-  iTable('kgTable',[{k:'a',label:'Attribute',i:0,type:'t'},{k:'c',label:'Category',i:1,type:'t',fmt:catCell},{k:'mf',label:'Mean F',i:2,type:'n'},{k:'mm',label:'Mean M',i:3,type:'n'},{k:'df',label:'Diff (F−M)',i:4,type:'n'},{k:'d',label:"Cohen's d",i:5,type:'n',color:v=>Math.abs(v)>=0.2?'font-weight:700':''},{k:'ci',label:'95% CI',i:6,type:'t',fmt:(v,r)=>`[${r[6].toFixed(2)}, ${r[7].toFixed(2)}]`},{k:'p',label:'Predicted',i:9,type:'t'},{k:'cf',label:'Confirms',i:10,type:'t',color:v=>v==='Yes'?OKC:(v==='No'?CRIT:'')}],REPORT.kg,{catKey:1,sort:'d',dir:-1});
   iTable('invTable',[{k:'a',label:'Attribute',i:0,type:'t'},{k:'c',label:'Category',i:1,type:'t',fmt:catCell},{k:'ff',label:'CFI (F)',i:2,type:'n',fmt:v=>v.toFixed(2)},{k:'fm',label:'CFI (M)',i:3,type:'n',fmt:v=>v.toFixed(2)},{k:'phi',label:'Tucker φ',i:4,type:'n',color:v=>v>=0.95?OKC:MED,fmt:v=>v.toFixed(3)},{k:'dl',label:'Max |Δλ|',i:5,type:'n',fmt:v=>v.toFixed(2)},{k:'cfg',label:'Configural',i:6,type:'t'},{k:'met',label:'Metric',i:7,type:'t',color:v=>v==='Yes'?OKC:MED}],REPORT.inv,{catKey:1,sort:'phi',dir:1});
   let h='<div class="tbl-scroll"><table><thead><tr><th>Subgroup</th><th>Groups compared</th><th class="num">Items</th><th class="num">Negligible (A)</th><th class="num">Moderate/Large</th><th class="num">Largest ΔR²</th></tr></thead><tbody>';
   REPORT.dif.summary.forEach(r=>{h+=`<tr><td style="font-weight:700">${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td><td class="num" style="${OKC}">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5].toFixed(3)}</td></tr>`;});
